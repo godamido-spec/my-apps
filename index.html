@@ -2,46 +2,67 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>برامجي</title>
+<title>Goda Hub</title><link rel="icon" href="icon.png">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f1ec;color:#17233b;font:17px/1.6 "Segoe UI",Tahoma,Roboto,sans-serif}
-main{width:min(94vw,440px);padding:24px 0}h1{margin:0 0 18px;font-size:28px}
-form,.m a{background:#fff;border:1px solid #d9d5cb;border-radius:14px}form{padding:22px}
-label{display:block}input[type=password],input[type=text]{width:100%;font:18px/1.4 Consolas,monospace;direction:ltr;padding:12px;margin:6px 0 14px;border:1px solid #9aa3b5;border-radius:9px}
-button{font:600 17px inherit;font-family:inherit;padding:12px 18px;border:0;border-radius:9px;background:#1f3a6e;color:#fff;cursor:pointer}form button{width:100%;margin-top:16px}
-button.q{background:none;color:#1f3a6e;border:1px solid #1f3a6e;margin-top:14px}
-.m a{display:block;padding:16px 18px;margin-bottom:12px;color:inherit;text-decoration:none}.m a:hover{border-color:#1f3a6e}.m b{display:block;font-size:19px}.m span,small{color:#566077}
-#msg{min-height:28px;margin-top:12px;color:#a3203a}:focus-visible{outline:3px solid #6f9be8;outline-offset:2px}[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141921;color:#eef1f5;font:17px/1.6 "Segoe UI",Tahoma,Roboto,sans-serif;color-scheme:dark}
+main{width:min(92vw,450px);padding:28px 0}h1{margin:0 0 20px;font-size:28px;display:flex;align-items:center;gap:14px}h1 img{width:56px;height:56px;border-radius:13px}h2{margin:0 0 14px;font-size:21px}
+form,.m a{background:#1d2430;border-radius:18px}form{padding:22px}label{display:block}small{display:block;color:#adb6c3;font-size:14px}
+input[type=password],input[type=text]{width:100%;font:18px/1.4 Consolas,monospace;direction:ltr;padding:12px;margin:6px 0 16px;border:1px solid #64748b;border-radius:11px;background:#141921;color:inherit}input[type=checkbox]{accent-color:#d3b06a;width:19px;height:19px;vertical-align:-3px}
+.k{display:flex;gap:11px}.k input{flex:none;margin-top:5px}button{font-weight:700;font-size:17px;font-family:inherit;padding:13px 18px;border:0;border-radius:11px;background:#d3b06a;color:#141921;cursor:pointer}button:disabled{opacity:.55}form button{width:100%;margin-top:18px}
+button.q{background:none;color:#d3b06a;border:1px solid #d3b06a;margin-top:14px}a{color:#d3b06a}form p{margin:14px 0 0;text-align:center}
+.m a{display:block;padding:16px 18px;margin-bottom:12px;color:inherit;text-decoration:none}.m a:hover{background:#28313f}.m b{display:block;font-size:19px}.m span{color:#adb6c3}
+#msg{min-height:28px;margin-top:14px;color:#e6c88c}:focus-visible{outline:3px solid #d3b06a;outline-offset:2px}[hidden]{display:none!important}
 </style></head><body><main>
-<h1>برامجي</h1>
+<h1><img src="icon.png" alt="">Goda Hub</h1>
 <form id="f" hidden><label for="p">الباسورد</label><input id="p" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
 <label><input id="s" type="checkbox"> اظهر الباسورد</label>
 <label><input id="r" type="checkbox"> افتكرني على الجهاز ده</label><small>علّم عليها على موبايلك أو جهازك إنت بس.</small>
 <button id="go">افتح</button></form>
-<div id="m" class="m" hidden></div><div id="msg" role="status"></div>
+<form id="d" hidden><h2 id="dn"></h2><label for="l1">القفل الأول<small>بيتكتب مرة واحدة وقت التسطيب</small></label><input id="l1" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+<label for="l2">القفل التاني<small>بيتكتب كل مرة البرنامج يفتح، وتقدر تغيره من البرنامج</small></label><input id="l2" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+<label class="k"><input id="lb" type="checkbox"><span>اربطه بأول جهاز يفتحه<small>علّم عليها لو هتديه لحد. سيبها فاضية لو عايزه يشتغل من الفلاشة.</small></span></label><button id="dg">نزّل الملف</button><p><a href="./">كل البرامج</a></p></form><div id="m" class="m" hidden></div><div id="msg" role="status"></div>
 </main><script>
-const C={"iter":600000,"salt":"qIVcYee5DakyBiIKdO/dig==","menu":"IXO6Tb+aGI+vQp2W2bDOHyltrtPlopLkIFdgQUtx6eM68+RpFNX18+g2Y0TrSmlRx3yyg1Sz2+WXQUucQv40uwrkqEj7qMPBp+lwKFfBCr7nWmtPKB8ujh3RuXkNAye33Zptkp2v+mVM0MSUWU1gPv0gWWW0/wZLQg1ileLmFm51MRSU9aOPtkgh3CWdYVdWpxVjaZBzp0JH20CeEGL4lGqdo6PM/f/OoWKi8kEo5JiKKWOpFKXZi/IrCJlnWPv9Xo47twdKzAcd2rkHUcWnXxwU/RVE71fbRbGeYjdo7cZF511jca3ggfEIoS34QJ6LVf2H+6rZvJ7ejso/3NDuYCFviaX1T27ggGTs38UXKn/15X7CWjJz59kw/4HuMfazSBmDaUJXdm1utyU="};
+const C={"iter":600000,"salt":"qIVcYee5DakyBiIKdO/dig==","menu":"B/eMFcXus1/aaJOktXG/D4jzAJPIRq0v98ip7eC80s++/tW/jC8bZ/g2FfJH3Ytai930nm5u1FCksUjg3M/g1IAvzcl2RWoTAgsVuDr5PI9zo+ivQc3aMK+liKJtVw1fwTcIwCnXL/nONgz6ZI57Mdj39z6tkvqDkhN2gjzwqNrRAgZv1XbWSvqic2yZ2Tqzaz7BxrFaVSgu24xUSA/f3CHPVAmcnsnu8v0AYmdWcjbeO/hnZJVfG2FzVMsoYx9l/o4BgHeTxO6gracl9AReQgsZGIoQykNxo1DVhY0QcCXFnQF1gUe+YFtPHXknbbTrXO1AYhQ7dKw1TSebxOAJLF3ZKDAjAzBPuT3o3Rp1AP0kt2/kLp3OGbOwRc8h1S5gBk3rVv0xlaG+KuCeC3I+Q++YEg8vGViYog8QmbfxOsRXPGSTzja/sIcQ7ORmvnH01TANcpMS1AQXgr5s+IhRy7zAYLq6yQIclWANmGAaUKhdVeK+TooSiQNIwTWF2+UKQ7vqNdvfUGguP3NLCnqvo9I4RNCLk7MUzJS1B0hZWXxxLokL6xUlV3X84vsN58Esf8cSe71kkA=="};
 const $=i=>document.getElementById(i),u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const K='goda_apps_key';
 const get=()=>{try{return sessionStorage.getItem(K)||localStorage.getItem(K)}catch(e){return null}};
 const drop=()=>{try{sessionStorage.removeItem(K);localStorage.removeItem(K)}catch(e){}};
 const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
 async function open_(key,buf){const b=new Uint8Array(buf);const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
-  return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+  return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip')))}
 async function derive(p){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
   return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u8(C.salt),iterations:C.iter},k,256)}
 function ask(t){$('f').hidden=false;$('msg').textContent=t||'';$('p').focus()}
 async function start(raw){
   const key=await imp(raw);let menu;
-  try{menu=JSON.parse(await open_(key,u8(C.menu)))}catch(e){return false}
+  try{menu=await(await open_(key,u8(C.menu))).json()}catch(e){return false}
   $('f').hidden=true;
   const id=new URLSearchParams(location.search).get('a'),a=menu.find(x=>x.id===id);
   if(!a){show(menu);return true}
-  $('msg').textContent='بيفتح '+a.name+'…';
-  try{const r=await fetch(a.file);if(!r.ok)throw 0;const h=await open_(key,await r.arrayBuffer());
+  $('msg').textContent=a.dl?'بينزّل '+a.name+'… ممكن ياخد دقيقة.':'بيفتح '+a.name+'…';
+  try{const r=await fetch(a.file);if(!r.ok)throw 0;const o=await open_(key,await r.arrayBuffer());if(a.dl){file(a,await o.arrayBuffer());return true}const h=await o.text();
     document.open();document.write(h);document.close()}
   catch(e){$('msg').textContent='البرنامج ما اتحملش. اتأكد من النت واعمل تحديث للصفحة.'}
   return true}
+// Two locks, same format as locker/Locked.cs and android Locker.java
+const cat=(...p)=>{const o=new Uint8Array(p.reduce((n,x)=>n+x.length,0));let i=0;for(const x of p){o.set(x,i);i+=x.length}return o},txt=s=>new TextEncoder().encode(s),le=n=>{const b=new Uint8Array(8);new DataView(b.buffer).setUint32(0,n,true);return b};
+async function seal(data,kind,name,pw){const n=txt(name),r=crypto.getRandomValues(new Uint8Array(32)),salt=r.slice(0,16),iv=r.slice(16),s=crypto.subtle;
+  const k=new Uint8Array(await s.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},await s.importKey('raw',txt(pw),'PBKDF2',false,['deriveBits']),512));
+  const c=new Uint8Array(await s.encrypt({name:'AES-CBC',iv},await s.importKey('raw',k.slice(0,32),'AES-CBC',false,['encrypt']),data)),body=cat(Uint8Array.of(kind,n.length),n,salt,iv,c);
+  const mac=new Uint8Array(await s.sign('HMAC',await s.importKey('raw',k.slice(32),{name:'HMAC',hash:'SHA-256'},false,['sign']),body));return cat(body,mac,le(body.length+32),txt('GODALOCK'))}
+function zip(name,data){const T=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n});let c=-1;for(let i=0;i<data.length;i++)c=T[(c^data[i])&255]^c>>>8;c=(c^-1)>>>0;
+  const n=txt(name),h=(sig,mid)=>{const b=new Uint8Array(mid?46:30),v=new DataView(b.buffer),o=mid?2:0;v.setUint32(0,sig,true);v.setUint16(4,20,true);if(mid)v.setUint16(6,20,true);v.setUint16(12+o,0x5b21,true);v.setUint32(14+o,c,true);v.setUint32(18+o,data.length,true);v.setUint32(22+o,data.length,true);v.setUint16(26+o,n.length,true);return b};
+  const L=h(0x04034b50),D=h(0x02014b50,1),e=new Uint8Array(22),v=new DataView(e.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,1,true);v.setUint16(10,1,true);v.setUint32(12,46+n.length,true);v.setUint32(16,30+n.length+data.length,true);
+  return new Blob([L,n,data,D,n,e],{type:'application/zip'})}
+const gen=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789',b=[];while(b.length<12){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<248)b.push(a[x%31])}return b.join('').replace(/(.{4})(?=.)/g,'$1-')};
+function file(a,buf){const P=[];for(let i=0,v=new DataView(buf);i<buf.byteLength;){const n=v.getUint32(i,true);P.push(new Uint8Array(buf,i+4,n));i+=4+n}
+  $('dn').textContent='نزّل '+a.name;$('d').hidden=false;$('msg').textContent='';$('l1').value=gen();$('l2').value=gen();
+  $('d').onsubmit=async e=>{e.preventDefault();const p1=$('l1').value.trim(),p2=$('l2').value.trim(),ok=/^[\x21-\x7e]{8,64}$/;
+    if(!ok.test(p1)||!ok.test(p2)){$('msg').textContent='كل باسورد لازم 8 حروف أو أرقام إنجليزي على الأقل، من غير مسافات.';return}if(p1===p2){$('msg').textContent='خلي القفلين مختلفين عن بعض.';return}
+    $('dg').disabled=true;$('msg').textContent='بيقفل الملف…';await new Promise(r=>setTimeout(r,50));
+    try{const kind=$('lb').checked?4:2;let inner=await seal(P[1],kind,a.name,p2);inner=a.id==='lens'?cat(le(inner.length),inner,P[2]):cat(P[2],inner);
+      const l=document.createElement('a');l.href=URL.createObjectURL(zip(a.name+' Setup.exe',cat(P[0],await seal(inner,a.id==='lens'?3:1,a.name,p1))));l.download=a.name.replace(' ','')+'.zip';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000);$('msg').textContent='الملف نزل. احفظ الباسوردين في Goda Hub قبل ما تقفل الصفحة.'}
+    catch(x){$('msg').textContent='الملف ما اتجهزش. اقفل الصفحات التانية وجرّب تاني.'}$('dg').disabled=false}}
 function show(menu){const m=$('m');m.hidden=false;
   for(const a of menu){const l=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');l.href='?a='+a.id;b.textContent=a.name;s.textContent=a.note;l.append(b,s);m.append(l)}
   const q=document.createElement('button');q.className='q';q.textContent='اقفل على الجهاز ده';q.onclick=()=>{drop();location.href='./'};m.append(q);
